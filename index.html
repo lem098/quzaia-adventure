@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مغامرة قزيع</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <main class="game-shell">
+
+        <header class="top-bar">
+            <div class="brand">
+                <span class="paw">🐾</span>
+                <div>
+                    <h1>مغامرة قزيع</h1>
+                    <p>رحلة البحث عن الشبل الصغير</p>
+                </div>
+            </div>
+
+            <button class="icon-button" id="soundButton" title="الصوت">
+                🔊
+            </button>
+        </header>
+
+        <section class="stats">
+            <div class="stat-card">
+                <span>⭐ النقاط</span>
+                <strong id="score">0</strong>
+            </div>
+
+            <div class="stat-card">
+                <span>⏱️ الوقت</span>
+                <strong id="time">90</strong>
+            </div>
+
+            <div class="stat-card">
+                <span>🏆 المرحلة</span>
+                <strong id="level">1</strong>
+            </div>
+        </section>
+
+        <section class="welcome">
+            <h2>مستعد للمغامرة؟ 🌳</h2>
+            <p>ساعد قزيع يعبر الغابة ويوصل لصديقه الشبل!</p>
+        </section>
+
+        <section class="game-area">
+
+            <div class="side-message">
+                <span class="message-icon">🌼</span>
+                <p id="hint">كل خطوة تقربك من الشبل!</p>
+            </div>
+
+            <div class="maze-frame">
+                <div id="maze"></div>
+            </div>
+
+            <div class="side-message side-message-bottom">
+                <span class="message-icon">🦁</span>
+                <p>الشبل ينتظرك في نهاية الطريق!</p>
+            </div>
+
+        </section>
+
+        <section class="bottom-area">
+
+            <div class="controls">
+                <button class="move-button up" data-move="up">▲</button>
+
+                <div class="horizontal-controls">
+                    <button class="move-button" data-move="left">◀</button>
+                    <button class="move-button" data-move="down">▼</button>
+                    <button class="move-button" data-move="right">▶</button>
+                </div>
+            </div>
+
+            <div class="action-area">
+                <button id="startButton" class="start-button">
+                    <span>ابدأ المغامرة</span>
+                    <span>🚀</span>
+                </button>
+
+                <button id="restartButton" class="restart-button">
+                    ↻ إعادة المحاولة
+                </button>
+
+                <p class="keyboard-tip">
+                    يمكنك استخدام أسهم لوحة المفاتيح للتحرك
+                </p>
+            </div>
+
+        </section>
+
+        <footer>
+            صُنعت بحب من أجل مغامرة قزيع 💛
+        </footer>
+
+    </main>
+
+    <div class="overlay" id="overlay">
+        <div class="popup">
+            <div class="popup-icon" id="popupIcon">🌿</div>
+            <h2 id="popupTitle">مغامرة قزيع</h2>
+            <p id="popupText">
+                هل أنت مستعد لمساعدة قزيع في الوصول إلى الشبل؟
+            </p>
+            <button id="popupButton">يلا نبدأ! ✨</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+
+<!-- مشهد الفوز -->
+<div id="finalScene" class="final-scene hidden">
+    <div class="final-content">
+        <div class="celebration">✨ 🦁 ✨</div>
+
+        <img
+            src="assets/hug.jpg"
+            alt="قزيع يحتضن الشبل"
+            class="hug-image"
+        >
+
+        <h1>أخيرًا اجتمعت الأشبال!</h1>
+
+        <p> أجمل لقاء بعد المغامرة! ❤️</p>
+
+        <button id="finalRestart">مغامرة جديدة ✨</button>
+    </div>
+</div>
+
+</body>
+</html>

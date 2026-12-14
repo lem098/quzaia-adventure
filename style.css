@@ -1,0 +1,570 @@
+@import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap');
+
+:root {
+    --forest: #234d36;
+    --deep-forest: #173b2b;
+    --leaf: #548b4d;
+    --gold: #f5bd57;
+    --cream: #fff5df;
+    --brown: #805333;
+    --sand: #e9c58b;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: 'Tajawal', sans-serif;
+    color: var(--cream);
+    background:
+        radial-gradient(circle at 15% 20%, #638d52 0, transparent 25%),
+        radial-gradient(circle at 85% 80%, #456e43 0, transparent 28%),
+        linear-gradient(145deg, #173b2b, #315f3b 55%, #203e2d);
+    padding: 25px 15px;
+    overflow-x: hidden;
+}
+
+body::before,
+body::after {
+    content: "🌿";
+    position: fixed;
+    font-size: 110px;
+    opacity: 0.13;
+    pointer-events: none;
+    z-index: -1;
+}
+
+body::before {
+    top: 5%;
+    left: 2%;
+    transform: rotate(-25deg);
+}
+
+body::after {
+    bottom: 3%;
+    right: 2%;
+    transform: rotate(25deg);
+}
+
+.game-shell {
+    width: 100%;
+    max-width: 950px;
+    margin: auto;
+    padding: 25px;
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    border-radius: 30px;
+    background: rgba(17, 48, 32, 0.84);
+    box-shadow: 0 25px 70px rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(12px);
+}
+
+.top-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.paw {
+    font-size: 42px;
+    background: #f4c66f;
+    width: 65px;
+    height: 65px;
+    border-radius: 20px;
+    display: grid;
+    place-items: center;
+}
+
+.brand h1 {
+    font-size: 30px;
+    margin: 0;
+    color: #ffdc91;
+}
+
+.brand p {
+    margin: 4px 0 0;
+    color: #d5e3ca;
+}
+
+.icon-button {
+    width: 55px;
+    height: 55px;
+    border: 0;
+    border-radius: 18px;
+    background: #f3c36b;
+    font-size: 24px;
+    cursor: pointer;
+    box-shadow: 0 5px 0 #a66d37;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 22px;
+}
+
+.stat-card {
+    background: linear-gradient(145deg, #a66c3e, #774728);
+    border: 2px solid rgba(255, 222, 159, 0.4);
+    border-radius: 18px;
+    padding: 13px;
+    text-align: center;
+    box-shadow: 0 5px 0 #4d3424;
+}
+
+.stat-card span {
+    display: block;
+    color: #ffe6b4;
+    font-size: 15px;
+}
+
+.stat-card strong {
+    display: block;
+    font-size: 26px;
+    margin-top: 5px;
+    color: white;
+}
+
+.welcome {
+    text-align: center;
+    margin: 25px 0;
+}
+
+.welcome h2 {
+    color: #ffdc91;
+    font-size: 25px;
+    margin: 0 0 8px;
+}
+
+.welcome p {
+    color: #e3edda;
+    margin: 0;
+}
+
+.game-area {
+    padding: 20px;
+    border-radius: 25px;
+    background:
+        radial-gradient(circle at 10% 10%, rgba(255,255,255,.14), transparent 20%),
+        linear-gradient(135deg, #527d48, #315b39);
+    border: 3px solid #72935b;
+}
+
+.side-message {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    color: #fff1c8;
+    font-weight: 700;
+    margin: 0 0 15px;
+}
+
+.side-message p {
+    margin: 0;
+}
+
+.message-icon {
+    font-size: 25px;
+}
+
+.maze-frame {
+    width: fit-content;
+    max-width: 100%;
+    margin: auto;
+    padding: 13px;
+    border-radius: 20px;
+    background: linear-gradient(145deg, #b77a45, #704629);
+    box-shadow:
+        inset 0 3px 5px rgba(255,255,255,.25),
+        0 8px 0 #4a3020,
+        0 15px 25px rgba(0,0,0,.25);
+}
+
+#maze {
+    display: grid;
+    grid-template-columns: repeat(9, minmax(0, 42px));
+    grid-template-rows: repeat(9, minmax(0, 42px));
+    gap: 3px;
+    padding: 5px;
+    border-radius: 12px;
+    background: #cba36a;
+}
+
+.cell {
+    width: 42px;
+    height: 42px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.path {
+    background: linear-gradient(145deg, #f4d9a6, #dfb978);
+    box-shadow: inset 0 2px 4px rgba(130, 82, 35, .12);
+}
+
+.wall {
+    background:
+        radial-gradient(circle at 30% 25%, #8bb66b, transparent 35%),
+        linear-gradient(145deg, #548b4b, #32643a);
+    border: 2px solid #6b9c55;
+    box-shadow: inset 0 -4px 5px rgba(0,0,0,.12);
+}
+
+.wall::after {
+    content: "✿";
+    color: rgba(230, 246, 185, .45);
+    font-size: 12px;
+}
+
+.player {
+    background: #f5d17b;
+    border: 2px solid #fff1b6;
+    z-index: 2;
+    animation: bounce 0.7s infinite alternate;
+}
+
+.player img,
+.goal img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    padding: 1px;
+}
+
+.character-fallback {
+    font-size: 27px;
+}
+
+.goal {
+    background: #f7d36f;
+    border: 2px solid #fff2b1;
+    animation: glow 1.4s infinite alternate;
+}
+
+.side-message-bottom {
+    margin: 15px 0 0;
+}
+
+.bottom-area {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+    margin-top: 25px;
+    flex-wrap: wrap;
+}
+
+.controls {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 7px;
+}
+
+.horizontal-controls {
+    display: flex;
+    gap: 7px;
+}
+
+.move-button {
+    width: 55px;
+    height: 55px;
+    border: 0;
+    border-radius: 16px;
+    background: linear-gradient(145deg, #f6cf7a, #d99845);
+    color: #71431f;
+    font-size: 23px;
+    font-weight: 900;
+    box-shadow: 0 5px 0 #98612e;
+    cursor: pointer;
+    transition: transform .1s;
+}
+
+.move-button:active {
+    transform: translateY(4px);
+    box-shadow: 0 1px 0 #98612e;
+}
+
+.action-area {
+    flex: 1;
+    min-width: 220px;
+    text-align: center;
+}
+
+.start-button,
+.restart-button {
+    display: block;
+    width: 100%;
+    max-width: 310px;
+    margin: 8px auto;
+    border: 0;
+    border-radius: 17px;
+    padding: 16px;
+    font-family: inherit;
+    font-size: 20px;
+    font-weight: 900;
+    cursor: pointer;
+}
+
+.start-button {
+    color: #563719;
+    background: linear-gradient(145deg, #ffdf91, #e9a84c);
+    box-shadow: 0 6px 0 #9d612e;
+}
+
+.restart-button {
+    color: #fff1ce;
+    background: #527d48;
+    border: 1px solid #91b17a;
+}
+
+.keyboard-tip {
+    font-size: 13px;
+    color: #c9ddbd;
+    margin-top: 16px;
+}
+
+footer {
+    text-align: center;
+    color: #d7e4c9;
+    margin-top: 25px;
+    font-size: 14px;
+}
+
+.overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    background: rgba(10, 30, 19, .78);
+    display: grid;
+    place-items: center;
+    padding: 20px;
+    backdrop-filter: blur(7px);
+}
+
+.overlay.hidden {
+    display: none;
+}
+
+.popup {
+    width: 100%;
+    max-width: 400px;
+    text-align: center;
+    padding: 35px 25px;
+    border-radius: 28px;
+    background: linear-gradient(145deg, #fff4d9, #f3d9a9);
+    color: #69472c;
+    border: 4px solid #e9b75f;
+    box-shadow: 0 20px 50px rgba(0,0,0,.4);
+    animation: popupIn .35s ease;
+}
+
+.popup-icon {
+    font-size: 65px;
+}
+
+.popup h2 {
+    font-size: 28px;
+    margin: 12px 0;
+}
+
+.popup p {
+    line-height: 1.8;
+}
+
+.popup button {
+    border: 0;
+    border-radius: 15px;
+    background: #568447;
+    color: white;
+    padding: 14px 30px;
+    font-family: inherit;
+    font-size: 18px;
+    font-weight: 900;
+    cursor: pointer;
+}
+
+@keyframes bounce {
+    from { transform: translateY(0); }
+    to { transform: translateY(-4px); }
+}
+
+@keyframes glow {
+    from { box-shadow: 0 0 5px #ffe68c; }
+    to { box-shadow: 0 0 18px #fff2a8; }
+}
+
+@keyframes popupIn {
+    from { transform: scale(.85); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+@media (max-width: 600px) {
+    body {
+        padding: 12px 8px;
+    }
+
+    .game-shell {
+        padding: 13px;
+        border-radius: 22px;
+    }
+
+    .brand h1 {
+        font-size: 23px;
+    }
+
+    .brand p {
+        font-size: 12px;
+    }
+
+    .paw {
+        width: 52px;
+        height: 52px;
+        font-size: 32px;
+    }
+
+    .game-area {
+        padding: 10px 5px;
+    }
+
+    .maze-frame {
+        padding: 5px;
+        max-width: 100%;
+    }
+
+    #maze {
+        grid-template-columns: repeat(9, minmax(0, 1fr));
+        grid-template-rows: repeat(9, minmax(0, 1fr));
+        width: min(100%, 390px);
+        aspect-ratio: 1;
+        gap: 2px;
+    }
+
+    .cell {
+        width: 100%;
+        height: 100%;
+        border-radius: 5px;
+    }
+
+    .wall::after {
+        font-size: 8px;
+    }
+
+    .bottom-area {
+        justify-content: center;
+    }
+
+    .action-area {
+        flex-basis: 100%;
+    }
+
+    .move-button {
+        width: 48px;
+        height: 48px;
+    }
+}
+
+/* مشهد الفوز النهائي */
+.final-scene {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: radial-gradient(circle, #315b3d, #102b20);
+    animation: sceneAppear 0.8s ease;
+}
+
+.final-scene.hidden {
+    display: none;
+}
+
+.final-content {
+    width: 100%;
+    max-width: 480px;
+    text-align: center;
+    color: #fff7dc;
+    animation: hugAppear 1s ease;
+}
+
+.hug-image {
+    width: 100%;
+    max-height: 55vh;
+    object-fit: contain;
+    border-radius: 24px;
+    filter: drop-shadow(0 12px 25px #0007);
+    animation: hugBounce 2s ease-in-out infinite;
+}
+
+.final-content h1 {
+    font-size: clamp(25px, 6vw, 38px);
+    margin: 22px 0 10px;
+    color: #ffe7a1;
+}
+
+.final-content p {
+    font-size: 18px;
+    margin-bottom: 25px;
+}
+
+.celebration {
+    font-size: 30px;
+    margin-bottom: 12px;
+    animation: sparkle 1.5s infinite alternate;
+}
+
+#finalRestart {
+    border: none;
+    border-radius: 30px;
+    padding: 14px 30px;
+    background: #f2c66d;
+    color: #382b15;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+@keyframes sceneAppear {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes hugAppear {
+    from {
+        opacity: 0;
+        transform: scale(0.8) translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+@keyframes hugBounce {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.025); }
+}
+
+@keyframes sparkle {
+    from { transform: scale(0.95); }
+    to { transform: scale(1.12); }
+}
+
